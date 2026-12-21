@@ -44,7 +44,7 @@ class PagHiperService
                     'price_cents' => Money::cents($invoice->amount),
                 ]
             ],
-            'notification_url' => route('webhooks.paghiper'),
+            'notification_url' => $this->notificationUrl('webhooks.paghiper'),
         ];
 
         $payload = array_merge($payload, array_filter([
@@ -114,7 +114,7 @@ class PagHiperService
             'days_due_date'    => 3,
             'type_bank_slip'   => $pedido->metodo_pagamento === 'pix' ? 'boletoPix' : 'boletoA4',
             'items'            => $items,
-            'notification_url' => route('webhooks.paghiper-pedidos'),
+            'notification_url' => $this->notificationUrl('webhooks.paghiper-pedidos'),
         ];
 
         $phone = preg_replace('/\D/', '', (string) $pedido->telefone);
@@ -146,6 +146,13 @@ class PagHiperService
         }
 
         return $data['create_request'];
+    }
+
+    public function notificationUrl(string $fallbackRoute = 'webhooks.paghiper'): string
+    {
+        $url = trim((string) config('services.paghiper.notification_url'));
+
+        return $url !== '' ? $url : route($fallbackRoute);
     }
 
     public function consultTransaction(string $transactionId): ?array

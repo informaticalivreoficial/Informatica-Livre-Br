@@ -17,6 +17,7 @@ return [
         'api_key' => env('PAGHIPER_API_KEY'),
         'token' => env('PAGHIPER_API_TOKEN'),
         'url' => env('PAGHIPER_API_URL'),
+        'notification_url' => env('PAGHIPER_NOTIFICATION_URL'),
     ],
 
     'pagbank' => [
